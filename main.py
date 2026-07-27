@@ -15,7 +15,8 @@ def main():
         logger.info("Dependencies installed successfully")
         working_directory = file_handler.working_dir()
         module_directory = file_handler.initialize_module_dir(working_dir=working_directory)
-        file_handler.get_module(working_dir=module_directory, repository_url="https://github.com/scankin/tf-az-module-virtual-machine.git")
+        repository_url = os.getenv("GIT_REPOSITORY_URL")
+        file_handler.get_module(working_dir=module_directory, repository_url=repository_url)
         tofu_handler.initialize_tofu_environment(working_dir=module_directory)
         file_handler.clean_up_modules(module_directory)
 
