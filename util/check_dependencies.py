@@ -3,7 +3,6 @@ import logging
 from time import sleep
 
 logger = logging.getLogger(__name__)
-
 max_retries = 10
 
 def check_dependencies() -> bool:
@@ -30,13 +29,12 @@ def check_dependencies() -> bool:
                 logger.warning("OpenTofu is not installed, waiting 10s and retrying")
                 sleep(10.0)
                 retry += 1
-
         
         if result == None:
             raise Exception("Dependency 'OpenTofu' is not installed")
         if result.returncode != 0:
             raise Exception("Dependency 'OpenTofu' is not installed")
-
+    
         return True
         
     except Exception as e:

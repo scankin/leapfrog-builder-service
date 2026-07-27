@@ -1,0 +1,3 @@
+DEFAULT_WORKING_DIRECTORY = "/tmp"
+DIRECTORY_NAME = "leapfrog-builder"
+MODULE_DIRECTORY_NAME="modules"
